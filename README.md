@@ -202,3 +202,7 @@ its own sleep inhibition independently while active.
   Codex and may change in future versions. If that happens the only effect is
   that sleep is no longer inhibited for them; point a custom target at the new
   location to restore it.
+
+## License
+
+[MIT](LICENSE)
