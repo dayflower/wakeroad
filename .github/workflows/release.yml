@@ -32,7 +32,7 @@ jobs:
     # Icon Composer document (icons/wakeroad.icon).
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@v7.0.0
         with:
           fetch-depth: 0
 
@@ -53,7 +53,7 @@ jobs:
       # step, so nothing has to be cleaned up by hand.
       - name: Import Developer ID certificate
         if: steps.version.outputs.release == 'true'
-        uses: Apple-Actions/import-codesign-certs@b610f78488812c1e56b20e6df63ec42d833f2d14 # v6.0.0
+        uses: Apple-Actions/import-codesign-certs@v6.0.0
         with:
           p12-file-base64: ${{ secrets.MACOS_CERTIFICATE_P12 }}
           p12-password: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
@@ -118,7 +118,7 @@ jobs:
 
       - name: Update Homebrew tap
         if: steps.version.outputs.release == 'true'
-        uses: dayflower/brew-up@3f2a9919dd8b749fef56f762e911d42df31435d4 # v0.1.5
+        uses: dayflower/brew-up@v0.1.5
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
