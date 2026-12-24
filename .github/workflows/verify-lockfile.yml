@@ -1,0 +1,26 @@
+name: Verify lockfile
+
+# Actions are pinned by .github/workflows/actions.lock, not by SHAs in `uses:`.
+# After changing any `uses:`, run `gh actions-lock` and commit the result.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: verify-lockfile-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.0
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1
